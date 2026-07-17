@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Auto-Appeals — Mockup Index</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+  <div class="page-header">
+    <h1>Auto-Appeals — Mockups</h1>
+    <p class="subtitle">v1.5 fast-follow to Smart No-Show Billing. Self-serve appeal path for clients charged after the 14-day waiver window expires. First-time appeals auto-approved via Lorikeet AI; second-time appeals go to manual Cx review.</p>
+  </div>
+
+  <div class="intro">
+    <h2>How it works</h2>
+    <p>After Day 15, when the waiver window closes and the $125 invoice fires, clients receive the existing dunning email — now with an "Appeal this charge" CTA. The CTA leads to a self-serve form. The form takes one of two paths based on the client's 365-day eligibility history.</p>
+    <p><strong>Path A — First-time:</strong> No prior successful waiver in the past 365 days. 3-step form, ~2 minutes. Lorikeet AI auto-approves on submit. Refund issued within ~60 seconds.</p>
+    <p><strong>Path B — Second-time:</strong> Prior waiver already used in the past 365 days. 5-step form, ~5–7 minutes. Manual Cx review. 3–5 business day response. ~30–40% expected approval rate.</p>
+    <div class="links">
+      <a href="../PRD.md">Full PRD →</a>
+    </div>
+  </div>
+
+  <div class="index-grid">
+    <a class="index-card" href="01-appeal-trigger-email.html">
+      <div class="num">01</div>
+      <div class="name">Appeal trigger email</div>
+      <div class="desc">The existing dunning email with a new "Appeal this charge" CTA. Entry point for all appeals.</div>
+    </a>
+    <a class="index-card" href="02-first-appeal-form.html">
+      <div class="num">02</div>
+      <div class="name">First-time appeal form</div>
+      <div class="desc">3-step form for clients with no prior waiver in the past 365 days. Narrative → behavioral facts → acknowledgment.</div>
+    </a>
+    <a class="index-card" href="03-auto-approved.html">
+      <div class="num">03</div>
+      <div class="name">Auto-approved (Lorikeet AI)</div>
+      <div class="desc">Processing state, approval confirmation screen, and the refund email. Includes fallback state for Lorikeet outage.</div>
+    </a>
+    <a class="index-card" href="04-second-appeal-form.html">
+      <div class="num">04</div>
+      <div class="name">Second-time appeal form</div>
+      <div class="desc">5-step form with higher friction. Prior waiver acknowledgment → deeper narrative → behavioral facts → match quality → exception justification.</div>
+    </a>
+    <a class="index-card" href="05-manual-review-pending.html">
+      <div class="num">05</div>
+      <div class="name">Manual review outcomes</div>
+      <div class="desc">Pending confirmation screen, approved email, denied email, and the Cx review queue view.</div>
+    </a>
+  </div>
+
+  <div class="legend" style="margin-top: 32px;">
+    <span class="pin" style="width:18px;height:18px;font-size:10px;">1</span> Numbered pins link mockup elements to annotations
+    &nbsp;&nbsp;
+    <span class="pin" style="width:18px;height:18px;font-size:10px;background:var(--success);">✓</span> Intentional design choices
+    &nbsp;&nbsp;
+    <span class="pin" style="width:18px;height:18px;font-size:10px;background:var(--danger);">×</span> Deliberately avoided patterns
+  </div>
+</div>
+</body>
+</html>

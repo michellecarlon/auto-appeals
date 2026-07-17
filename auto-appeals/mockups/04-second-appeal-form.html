@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>04 · Second-time appeal form — Auto-Appeals</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .form-frame {
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    max-width: 640px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+  .form-top {
+    background: var(--primary);
+    padding: 14px 28px;
+    color: white;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: -0.01em;
+  }
+  .form-body {
+    padding: 24px 32px 22px;
+  }
+  .form-body h2 {
+    font-size: 20px;
+    margin: 0 0 6px;
+    letter-spacing: -0.02em;
+  }
+  .form-sub {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0 0 18px;
+    line-height: 1.5;
+  }
+  .stepper {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 22px;
+    align-items: center;
+  }
+  .stepper .pip {
+    height: 4px;
+    flex: 1;
+    background: var(--border-light);
+    border-radius: 2px;
+  }
+  .stepper .pip.done { background: var(--primary); }
+  .stepper .pip.active { background: var(--primary); }
+  .stepper-label {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .form-context {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-soft);
+    border-left: 3px solid var(--border);
+  }
+  .form-context strong { color: var(--text); }
+  .prior-waiver-box {
+    background: var(--warning-light);
+    border: 1px solid #F6D55C;
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .prior-waiver-box .label {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #92400E;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .field-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+    margin-top: 18px;
+    line-height: 1.4;
+  }
+  .field-label:first-of-type { margin-top: 0; }
+  .field-help {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: -4px 0 8px;
+    line-height: 1.4;
+  }
+  .field-label .required { color: var(--danger); font-weight: 600; margin-left: 4px; }
+  .field-label .optional { font-weight: 400; color: var(--text-muted); font-size: 13px; }
+  .radio-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 12px;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    margin-bottom: 5px;
+    font-size: 14px;
+    color: var(--text);
+    background: white;
+  }
+  .radio-row.selected { border-color: var(--primary); background: var(--primary-light); }
+  .radio-circle {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 2px;
+    position: relative;
+  }
+  .radio-row.selected .radio-circle { border-color: var(--primary); }
+  .radio-row.selected .radio-circle::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    background: var(--primary);
+    border-radius: 50%;
+  }
+  .textarea-field {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+    resize: none;
+    background: white;
+    line-height: 1.5;
+  }
+  .char-count {
+    text-align: right;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  .char-count.warning { color: var(--danger); }
+  .check-row {
+    display: flex;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    margin-top: 12px;
+    background: var(--bg);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .check-square {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    position: relative;
+  }
+  .check-row.checked .check-square { border-color: var(--primary); background: var(--primary); }
+  .check-row.checked .check-square::after {
+    content: '✓';
+    position: absolute;
+    inset: 0;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .form-footer {
+    background: #FAFBFC;
+    padding: 14px 32px 18px;
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .secondary-button {
+    background: white;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 10px 18px;
+    border-radius: 22px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .submit-button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 22px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .step-banner {
+    background: var(--annotation-bg);
+    border-left: 3px solid var(--annotation);
+    padding: 12px 16px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--text-soft);
+    margin: 0 0 24px;
+    line-height: 1.5;
+  }
+  .step-banner strong { color: var(--text); }
+  .path-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--warning-light);
+    border: 1px solid #F6D55C;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #92400E;
+    margin-bottom: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="page-header">
+    <div class="crumb"><a href="index.html">← Index</a> · 04 of 05</div>
+    <h1>Second-time appeal form</h1>
+    <p class="subtitle">5-step form for clients who have already benefited from a waiver in the past 365 days. More friction, deeper context required. Routes to manual Cx review — no automatic approval. The form acknowledges the prior waiver upfront and requires a higher standard of justification.</p>
+  </div>
+
+  <div class="path-badge">Path B · Second-time · ~5–7 minutes · Manual Cx review · ~30–40% approval rate</div>
+
+  <!-- STEP 1 -->
+  <div class="step-banner">
+    <strong>Step 1 of 5 — Prior waiver acknowledgment.</strong> Goal: set expectations immediately. The client needs to understand that their annual eligibility has already been used before they invest time in the form. This prevents the frustration of a long form that ends in a near-certain denial they could have anticipated.
+  </div>
+
+  <div class="split">
+    <div>
+      <div class="mockup-frame">
+        <div class="frame-label">Step 1 of 5 · your account history</div>
+        <div class="form-frame" style="position: relative;">
+          <span class="pin pin-absolute" style="top: 14px; right: -12px;">1</span>
+          <div class="form-top">talkspace · Appeal a fee</div>
+          <div class="form-body">
+            <div class="stepper-label">Step 1 of 5 · your account history</div>
+            <div class="stepper">
+              <div class="pip active"></div>
+              <div class="pip"></div>
+              <div class="pip"></div>
+              <div class="pip"></div>
+              <div class="pip"></div>
+            </div>
+            <h2>Before we begin.</h2>
+            <p class="form-sub">We want to make sure you have the full picture before you spend time on this form.</p>
+
+            <div class="prior-waiver-box">
+              <div class="label">Your account history</div>
+              Your Talkspace account received a courtesy fee waiver on <strong>March 12, 2026</strong>. Our policy allows one courtesy waiver per year, so this appeal will require additional review by our team — and approval isn't guaranteed.
+            </div>
+
+            <span class="field-label">Do you want to continue with your appeal? <span class="required">*</span></span>
+            <div class="radio-row selected"><span class="radio-circle"></span><span>Yes — I understand approval isn't guaranteed, and I'd like to explain my situation</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>No — I'll contact support instead</span></div>
+          </div>
+          <div class="form-footer">
+            <span style="font-size: 12px; color: var(--text-muted);">Step 1 of 5</span>
+            <button class="submit-button">Continue →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="annotations">
+      <h3>Annotations · Step 1</h3>
+      <div class="annotation">
+        <span class="pin">1</span>
+        <div class="body">
+          <strong>Upfront disclosure — not buried</strong>
+          The prior waiver date and "approval isn't guaranteed" are shown before the client invests any time. This is respectful. Hiding it until the end, then denying, would feel punitive.
+          <em>We show when the prior waiver was used, not what it was for — privacy-preserving.</em>
+        </div>
+      </div>
+      <div class="annotation">
+        <span class="pin" style="background: var(--success);">✓</span>
+        <div class="body">
+          <strong>"Contact support instead" is a visible option</strong>
+          Some clients will prefer to talk to a person. Giving them that exit at Step 1 keeps the form from feeling like a trap.
+        </div>
+      </div>
+      <div class="annotation">
+        <span class="pin" style="background: var(--success);">✓</span>
+        <div class="body">
+          <strong>Empathetic, not adversarial</strong>
+          "We want to make sure you have the full picture before you spend time on this form" — positions the disclosure as helpful, not a warning shot.
+        </div>
+      </div>
+      <div class="annotation">
+        <span class="pin" style="background: var(--danger);">×</span>
+        <div class="body">
+          <strong>Don't name the "first-time / second-time" tier system</strong>
+          "Your second-time appeal" implies a policy category the client never signed up for. "Our policy allows one courtesy waiver per year" is factual and less clinical.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step-banner" style="margin-top: 48px;">
+    <strong>Step 2 of 5 — Narrative (higher minimum).</strong> Goal: capture a more detailed account than the first-time form requires. The 300-char minimum signals that "busy" won't cut it. Cx reviewers need enough context to make a real judgment.
+  </div>
+
+  <div class="split">
+    <div>
+      <div class="mockup-frame">
+        <div class="frame-label">Step 2 of 5 · what happened</div>
+        <div class="form-frame" style="position: relative;">
+          <span class="pin pin-absolute" style="top: 14px; right: -12px;">2</span>
+          <div class="form-top">talkspace · Appeal a fee</div>
+          <div class="form-body">
+            <div class="stepper-label">Step 2 of 5 · what happened</div>
+            <div class="stepper">
+              <div class="pip done"></div>
+              <div class="pip active"></div>
+              <div class="pip"></div>
+              <div class="pip"></div>
+              <div class="pip"></div>
+            </div>
+            <h2>Tell us what happened this time.</h2>
+            <p class="form-sub">A human reviewer will read this carefully. The more specific you are, the better we can understand your situation.</p>
+            <div class="form-context">
+              <strong>Session on July 3, 2026</strong> with Dr. Maya Chen · $125 fee charged July 18
+            </div>
+            <span class="field-label">What happened on or before the day of this session? <span class="required">*</span></span>
+            <p class="field-help">Minimum 300 characters. Include what made this situation different from your previous waiver.</p>
+            <textarea class="textarea-field" rows="8" placeholder="">I know I already had a waiver earlier this year. That was when I had a schedule conflict I couldn't avoid. This situation was different — I was hospitalized unexpectedly on the morning of the session. I've been seeing Dr. Chen for eight months and have never missed a session before these two incidents. I understand the policy, but I'm asking for another exception given the circumstances. I have discharge paperwork I can share if needed.</textarea>
+            <div class="char-count warning">312 / 800 — minimum 300 characters</div>
+          </div>
+          <div class="form-footer">
+            <button class="secondary-button">← Back</button>
+            <button class="submit-button">Next: that day →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="annotations">
+      <h3>Annotations · Step 2</h3>
+      <div class="annotation">
+        <span class="pin">2</span>
+        <div class="body">
+          <strong>300-char minimum (vs. 150 on first-time)</strong>
+          2× the friction. "Busy" or "forgot" don't pass the bar. Cx reviewers need enough text to form a judgment — and the additional length requirement communicates that this path requires real engagement.
+        </div>
+      </div>
+      <div class="annotation">
+        <span class="pin" style="background: var(--success);">✓</span>
+        <div class="body">
+          <strong>"A human reviewer will read this carefully"</strong>
+          Accurate — and signals stakes. Clients write more carefully when they believe a person will read it. (True for both paths, but especially important here where the narrative actually informs the decision.)
+        </div>
+      </div>
+      <div class="annotation">
+        <span class="pin" style="background: var(--success);">✓</span>
+        <div class="body">
+          <strong>Prompt: "what made this different from your previous waiver"</strong>
+          Gives clients a frame without prescribing the answer. The best second-time approvals involve a situation genuinely different from the first. The prompt invites that comparison without requiring it.
+        </div>
+      </div>
+      <div class="annotation">
+        <span class="pin" style="background: var(--danger);">×</span>
+        <div class="body">
+          <strong>No "reason categories" on this step either</strong>
+          Same principle as first-time: unprimed narrative first. Categories on Step 2 would contaminate the data and lead clients to frame their situation to fit a pre-approved box.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step-banner" style="margin-top: 48px;">
+    <strong>Step 3 of 5 — Behavioral facts (same as Path A).</strong> Goal: same platform signal as the first-time form. Reminder receipt, cancel attempt, waiver offer awareness. Cross-validates with our logs.
+  </div>
+
+  <div class="split">
+    <div>
+      <div class="mockup-frame">
+        <div class="frame-label">Step 3 of 5 · that day</div>
+        <div class="form-frame">
+          <div class="form-top">talkspace · Appeal a fee</div>
+          <div class="form-body">
+            <div class="stepper-label">Step 3 of 5 · that day</div>
+            <div class="stepper">
+              <div class="pip done"></div>
+              <div class="pip done"></div>
+              <div class="pip active"></div>
+              <div class="pip"></div>
+              <div class="pip"></div>
+            </div>
+            <h2>About the day of the session.</h2>
+            <p class="form-sub">Same questions as before — we ask everyone these.</p>
+
+            <span class="field-label">When you booked this session, did you intend to attend? <span class="required">*</span></span>
+            <div class="radio-row selected"><span class="radio-circle"></span><span>Yes, definitely</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>Yes, but I wasn't sure</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>I was holding the slot, not sure if I'd go</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>I don't remember</span></div>
+
+            <span class="field-label">Did you receive session reminders? <span class="required">*</span></span>
+            <div class="radio-row"><span class="radio-circle"></span><span>Yes — I saw both</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>Yes — one but not the other</span></div>
+            <div class="radio-row selected"><span class="radio-circle"></span><span>I don't remember seeing any</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>I didn't receive them</span></div>
+
+            <span class="field-label">Did you try to cancel or reschedule before the session? <span class="required">*</span></span>
+            <div class="radio-row"><span class="radio-circle"></span><span>Yes — in the app</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>Yes — I messaged my therapist</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>Yes — I contacted support</span></div>
+            <div class="radio-row selected"><span class="radio-circle"></span><span>No</span></div>
+
+            <span class="field-label">Did you see the waiver offer we sent after the miss? <span class="required">*</span></span>
+            <div class="radio-row"><span class="radio-circle"></span><span>Yes — I read it</span></div>
+            <div class="radio-row selected"><span class="radio-circle"></span><span>Yes — but I couldn't act on it in time</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>I saw it but didn't understand it</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>I don't remember seeing it</span></div>
+          </div>
+          <div class="form-footer">
+            <button class="secondary-button">← Back</button>
+            <button class="submit-button">Next: you and your therapist →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="annotations">
+      <h3>Annotations · Step 3</h3>
+      <div class="annotation">
+        <span class="pin" style="background: var(--success);">✓</span>
+        <div class="body">
+          <strong>"Same questions as before — we ask everyone these"</strong>
+          Reduces the feeling of being interrogated. The questions are structural, not accusatory. Framing them as standard procedure is honest and reduces defensiveness.
+        </div>
+      </div>
+      <div class="annotation">
+        <span class="pin" style="background: var(--success);">✓</span>
+        <div class="body">
+          <strong>Identical to Path A Step 2</strong>
+          Same structured questions, same routing logic. Data is comparable across both paths, which is the point — we want to understand platform efficacy for both cohorts.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step-banner" style="margin-top: 48px;">
+    <strong>Step 4 of 5 — You and your therapist.</strong> Goal: capture match quality and clinical relationship signal. A client who is strongly engaged with their provider and missed for a genuine emergency is a different cohort than a client who is disengaged and shopping the appeal path. Both may be approved — but the data routes to clinical ops either way.
+  </div>
+
+  <div class="split">
+    <div>
+      <div class="mockup-frame">
+        <div class="frame-label">Step 4 of 5 · you and your therapist</div>
+        <div class="form-frame" style="position: relative;">
+          <span class="pin pin-absolute" style="top: 14px; right: -12px;">3</span>
+          <div class="form-top">talkspace · Appeal a fee</div>
+          <div class="form-body">
+            <div class="stepper-label">Step 4 of 5 · you and your therapist</div>
+            <div class="stepper">
+              <div class="pip done"></div>
+              <div class="pip done"></div>
+              <div class="pip done"></div>
+              <div class="pip active"></div>
+              <div class="pip"></div>
+            </div>
+            <h2>You and Dr. Maya Chen.</h2>
+            <p class="form-sub">You've been working together since <strong>November 2025</strong> — about 8 months.</p>
+
+            <span class="field-label">How would you describe your work with Dr. Chen so far? <span class="required">*</span></span>
+            <div class="radio-row selected"><span class="radio-circle"></span><span>It clicks — I look forward to our sessions</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>It's working, even if it's not always easy</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>Mixed — some sessions work, others don't</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>I'm not sure this is the right fit</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>It's too early to tell</span></div>
+
+            <span class="field-label">How likely are you to schedule another session with Dr. Chen? <span class="required">*</span></span>
+            <div class="radio-row selected"><span class="radio-circle"></span><span>Very likely — I plan to rebook soon</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>Likely, when I can find time</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>Unsure — might take a break</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>Unlikely — I'm thinking about a switch</span></div>
+
+            <span class="field-label">Has Dr. Chen reached out to you since the missed session? <span class="required">*</span></span>
+            <div class="radio-row"><span class="radio-circle"></span><span>Yes — the same day</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>Yes — a day or more later</span></div>
+            <div class="radio-row selected"><span class="radio-circle"></span><span>No</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>I'd rather not say</span></div>
+          </div>
+          <div class="form-footer">
+            <button class="secondary-button">← Back</button>
+            <button class="submit-button">Next: looking ahead →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="annotations">
+      <h3>Annotations · Step 4</h3>
+      <div class="annotation">
+        <span class="pin">3</span>
+        <div class="body">
+          <strong>Match signal unavailable elsewhere</strong>
+          This step only appears on the second-time path. The data is more valuable here because second-time appealers are a self-selected cohort of clients who've missed twice — the match-quality signal is higher-stakes than on any random survey.
+        </div>
+      </div>
+      <div class="annotation">
+        <span class="pin" style="background: var(--success);">✓</span>
+        <div class="body">
+          <strong>Provider follow-up question</strong>
+          "Did your provider reach out?" is a clinical-ops flag. A client who missed, didn't get a follow-up, AND is considering switching is a match failure — not just a billing dispute.
+          <em>Routes to clinical ops weekly digest alongside other Step 4 data.</em>
+        </div>
+      </div>
+      <div class="annotation">
+        <span class="pin" style="background: var(--success);">✓</span>
+        <div class="body">
+          <strong>Relationship duration is shown</strong>
+          "You've been working together since November 2025 — about 8 months" gives the client a mirror and adds context for the reviewer. A 2-year relationship with two lifetime misses reads differently than 3 weeks and two misses.
+        </div>
+      </div>
+      <div class="annotation">
+        <span class="pin" style="background: var(--danger);">×</span>
+        <div class="body">
+          <strong>Answers don't gate approval</strong>
+          A client who says "I'm not sure this is the right fit" isn't automatically denied. Cx reviewers consider the full picture; no single answer disqualifies. This is research data, not a rubric.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="step-banner" style="margin-top: 48px;">
+    <strong>Step 5 of 5 — Exception justification + acknowledgment.</strong> Goal: ask the client to make their own case for why this situation warrants an exception — then anchor the courtesy as exceptional. The acknowledgment checkbox is stronger here: it includes a reference to the prior waiver.
+  </div>
+
+  <div class="split">
+    <div>
+      <div class="mockup-frame">
+        <div class="frame-label">Step 5 of 5 · your case</div>
+        <div class="form-frame" style="position: relative;">
+          <span class="pin pin-absolute" style="top: 14px; right: -12px;">4</span>
+          <div class="form-top">talkspace · Appeal a fee</div>
+          <div class="form-body">
+            <div class="stepper-label">Step 5 of 5 · your case</div>
+            <div class="stepper">
+              <div class="pip done"></div>
+              <div class="pip done"></div>
+              <div class="pip done"></div>
+              <div class="pip done"></div>
+              <div class="pip active"></div>
+            </div>
+            <h2>Make your case.</h2>
+            <p class="form-sub">Last step. This is your chance to tell us why this situation is different.</p>
+
+            <span class="field-label">Which best describes why this appeal is different from your last waiver? <span class="required">*</span></span>
+            <div class="radio-row"><span class="radio-circle"></span><span>This was a genuine emergency I couldn't control</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>My situation has changed significantly since my last waiver</span></div>
+            <div class="radio-row selected"><span class="radio-circle"></span><span>I believe there was an error in how the fee was applied</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>I don't have a specific exception — I'm asking for discretion</span></div>
+
+            <span class="field-label">Is there anything else you'd like our team to know? <span class="optional">(optional)</span></span>
+            <p class="field-help">Supporting details, documentation you can provide, or context from your narrative you'd like to emphasize.</p>
+            <textarea class="textarea-field" rows="4" placeholder="e.g. I can provide hospital discharge paperwork dated July 3 if that would help."></textarea>
+            <div class="char-count">0 / 500</div>
+
+            <div class="check-row checked" style="margin-top: 22px; position: relative;">
+              <span class="pin pin-absolute" style="top: -10px; right: 6px;">5</span>
+              <span class="check-square"></span>
+              <span>I understand that because I've already received a courtesy waiver this year, this appeal requires additional review and may not be approved. I accept that the final decision is at Talkspace's discretion.</span>
+            </div>
+          </div>
+          <div class="form-footer">
+            <button class="secondary-button">← Back</button>
+            <button class="submit-button">Submit appeal</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="annotations">
+      <h3>Annotations · Step 5</h3>
+      <div class="annotation">
+        <span class="pin">4</span>
+        <div class="body">
+          <strong>"I'm asking for discretion" is a valid option</strong>
+          Not every client has a dramatic exception to point to. Naming the "just asking for discretion" option lets honest clients answer honestly — and gives Cx a cleaner signal than a fabricated emergency would.
+        </div>
+      </div>
+      <div class="annotation">
+        <span class="pin">5</span>
+        <div class="body">
+          <strong>Stronger acknowledgment than first-time</strong>
+          References the prior waiver explicitly. "May not be approved" and "final decision is at Talkspace's discretion" are accurate and set correct expectations for both approved and denied outcomes.
+          <em>If approved, future comms can reference "as you acknowledged, this was an exceptional circumstance."</em>
+        </div>
+      </div>
+      <div class="annotation">
+        <span class="pin" style="background: var(--success);">✓</span>
+        <div class="body">
+          <strong>Optional documentation invite</strong>
+          "I can provide hospital discharge paperwork" — signals to clients that docs help, without requiring them. Cx follows up to request supporting documents when the narrative warrants it.
+        </div>
+      </div>
+      <div class="annotation">
+        <span class="pin" style="background: var(--danger);">×</span>
+        <div class="body">
+          <strong>Form doesn't pre-screen for approval likelihood</strong>
+          No "based on your answers, your appeal looks strong/weak" UI. That would create a coaching signal clients would game. Cx sees the full picture; no preview given to the client.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-foot">
+    <a href="03-auto-approved.html">← Previous: Auto-approved</a>
+    <a href="05-manual-review-pending.html">Next: Manual review outcomes →</a>
+  </div>
+</div>
+</body>
+</html>
