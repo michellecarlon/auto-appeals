@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>01 · Appeal trigger email — Auto-Appeals</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .appeal-block {
+    border-top: 1px solid var(--border);
+    margin-top: 24px;
+    padding-top: 20px;
+  }
+  .appeal-block h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 8px;
+    color: var(--text);
+  }
+  .appeal-block p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #4A4A5E;
+    margin: 0 0 16px;
+  }
+  .appeal-cta {
+    display: inline-block;
+    background: white;
+    color: var(--primary) !important;
+    border: 2px solid var(--primary);
+    padding: 11px 24px;
+    border-radius: 24px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .fee-box {
+    background: var(--danger-light);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .fee-box .label { font-size: 14px; color: var(--text-soft); }
+  .fee-box .amount { font-size: 20px; font-weight: 700; color: var(--danger-dark); }
+  .step-banner {
+    background: var(--annotation-bg);
+    border-left: 3px solid var(--annotation);
+    padding: 12px 16px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--text-soft);
+    margin: 0 0 24px;
+    line-height: 1.5;
+  }
+  .step-banner strong { color: var(--text); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="page-header">
+    <div class="crumb"><a href="index.html">← Index</a> · 01 of 05</div>
+    <h1>Appeal trigger email</h1>
+    <p class="subtitle">The existing <code>newInvoiceCopay</code> dunning email, updated with a new "Appeal this charge" CTA block. This is the only entry point into the appeal form — the link is scoped to the specific invoice ID and is non-transferable.</p>
+  </div>
+
+  <div class="step-banner">
+    <strong>Context.</strong> This email fires on Day 15 when the 14-day waiver window closes without redemption. The existing body explains the charge; the new block at the bottom gives clients the appeal path. One email, two jobs: collect the fee and offer the escape hatch.
+  </div>
+
+  <div class="split">
+    <div>
+      <div class="mockup-frame">
+        <div class="frame-label">newInvoiceCopay email — updated with appeal CTA</div>
+        <div class="email" style="position: relative;">
+          <span class="pin pin-absolute" style="top: 14px; right: -12px;">1</span>
+          <div class="email-meta">
+            <div class="row"><span class="label">From</span><span><strong>Talkspace</strong> &lt;billing@talkspace.com&gt;</span></div>
+            <div class="row"><span class="label">To</span><span>david.k@example.com</span></div>
+            <div class="row"><span class="label">Subject</span><span><strong>Important: $125 charge for your missed session</strong></span></div>
+          </div>
+          <div class="email-body">
+            <div class="email-logo">talkspace</div>
+            <h2>Hi David,</h2>
+            <p>Your session on <strong>July 3, 2026</strong> with Dr. Maya Chen was not completed, and the 14-day window to earn a courtesy waiver has passed.</p>
+
+            <div class="fee-box">
+              <span class="label">Missed session fee</span>
+              <span class="amount">$125.00</span>
+            </div>
+
+            <p>This charge has been applied to the card on file ending in <strong>4242</strong>. If the charge fails, you'll receive a follow-up notice.</p>
+
+            <p style="font-size: 13px; color: var(--text-muted);">Questions about your bill? Visit your <a href="#" style="color: var(--primary);">billing history</a> or contact support.</p>
+
+            <!-- NEW APPEAL BLOCK -->
+            <div class="appeal-block" style="position: relative;">
+              <span class="pin pin-absolute" style="top: -8px; right: -12px;">2</span>
+              <h3>Think this charge was a mistake?</h3>
+              <p>If something prevented you from rebooking in time, or you believe this fee was applied in error, you can submit an appeal. Most first-time appeals are resolved in minutes.</p>
+              <a href="#" class="appeal-cta">Appeal this charge →</a>
+              <p style="font-size: 12px; color: var(--text-muted); margin-top: 12px; margin-bottom: 0;">This link expires in 30 days and is tied to your specific invoice.</p>
+            </div>
+          </div>
+          <div class="email-foot">
+            Talkspace · 229 W 36th St, New York, NY 10018 · <a href="#" style="color: var(--text-muted);">Unsubscribe</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="annotations">
+      <h3>Annotations</h3>
+
+      <div class="annotation">
+        <span class="pin">1</span>
+        <div class="body">
+          <strong>Existing dunning email — minimal change</strong>
+          The fee box, charge explanation, and card-on-file copy are all unchanged from today's <code>newInvoiceCopay</code> template. The appeal block is the only new surface — additive, not a redesign.
+        </div>
+      </div>
+
+      <div class="annotation">
+        <span class="pin">2</span>
+        <div class="body">
+          <strong>Appeal block placed below the charge — not above</strong>
+          Leading with the appeal path before the fee amount would soften the charge too early. The client needs to understand the fee is real before we offer the out. Appeal comes second.
+          <em>Soft header ("Think this charge was a mistake?") rather than "Disagree with this charge?" — less adversarial framing.</em>
+        </div>
+      </div>
+
+      <div class="annotation">
+        <span class="pin" style="background: var(--success);">✓</span>
+        <div class="body">
+          <strong>"Most first-time appeals are resolved in minutes"</strong>
+          Sets the expectation that this is fast — not a "submit a ticket and wait." Clients who expect immediate resolution are more likely to complete the form.
+        </div>
+      </div>
+
+      <div class="annotation">
+        <span class="pin" style="background: var(--success);">✓</span>
+        <div class="body">
+          <strong>Invoice-scoped link</strong>
+          The CTA URL includes the invoice ID as a parameter (e.g., <code>/appeal?inv=INV-2026-07-X8K3</code>). Invalid or expired tokens return an ineligible state. Non-transferable — prevents clients from sharing the link with others.
+        </div>
+      </div>
+
+      <div class="annotation">
+        <span class="pin" style="background: var(--success);">✓</span>
+        <div class="body">
+          <strong>30-day expiry stated in email</strong>
+          Client knows the clock. After Day 45 (30 days post-invoice), the link shows a closed state rather than a broken page.
+        </div>
+      </div>
+
+      <div class="annotation">
+        <span class="pin" style="background: var(--danger);">×</span>
+        <div class="body">
+          <strong>Don't promise approval in the email</strong>
+          "Submit an appeal" — not "Get a refund." The email can't know whether this is a first-time or second-time client at send time. Promise only that the path exists, not the outcome.
+        </div>
+      </div>
+
+      <div class="annotation">
+        <span class="pin" style="background: var(--danger);">×</span>
+        <div class="body">
+          <strong>Don't add a second CTA for support contact</strong>
+          Giving clients two paths (appeal + contact us) in the same block creates hesitation. One CTA. Clients who can't use the form see the Cx link only after the form shows them the ineligible state.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>SMS companion (no-show only)</h2>
+    <p class="lede">No-show clients also receive an SMS the morning after the missed session. The dunning SMS fires on Day 15+ when the invoice is created. For no-show clients only, the SMS includes a short-form appeal link.</p>
+
+    <div class="split">
+      <div>
+        <div class="mockup-frame">
+          <div class="frame-label">Day 15 dunning SMS — no-show clients</div>
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="phone-statusbar"><span>9:41</span><span>●●●</span></div>
+              <div class="sms-header">
+                <div class="avatar">TS</div>
+                <div class="name">Talkspace</div>
+              </div>
+              <div class="sms-timestamp">Today 9:41 AM</div>
+              <div class="sms-message">
+                Hi David — a $125 fee has been charged for your missed session on July 3. Think something went wrong? You can appeal: <span class="sms-link">talkspace.com/appeal/INV-X8K3</span> (expires in 30 days).
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="annotations">
+        <h3>SMS annotations</h3>
+
+        <div class="annotation">
+          <span class="pin" style="background: var(--success);">✓</span>
+          <div class="body">
+            <strong>Transactional, not marketing</strong>
+            Same classification as the v1 waiver SMS — always sends regardless of marketing opt-out. This is a billing notification with a direct financial action available.
+          </div>
+        </div>
+
+        <div class="annotation">
+          <span class="pin" style="background: var(--success);">✓</span>
+          <div class="body">
+            <strong>Short-form URL includes invoice token</strong>
+            <code>talkspace.com/appeal/INV-X8K3</code> — same security as the email link. Scoped to the invoice. Clients who share it don't grant access.
+          </div>
+        </div>
+
+        <div class="annotation">
+          <span class="pin" style="background: var(--danger);">×</span>
+          <div class="body">
+            <strong>No SMS for late-cancel clients</strong>
+            Late-cancel dunning is email-only (same as the v1 waiver notification). Consistent with parent PRD — late-cancel path is email-only throughout.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-foot">
+    <a href="index.html">← Index</a>
+    <a href="02-first-appeal-form.html">Next: First-time appeal form →</a>
+  </div>
+</div>
+</body>
+</html>
