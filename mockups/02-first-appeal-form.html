@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>02 · First-time appeal form — Auto-Appeals</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .form-frame {
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    max-width: 620px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+  .form-top {
+    background: var(--primary);
+    padding: 14px 28px;
+    color: white;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: -0.01em;
+  }
+  .form-body {
+    padding: 24px 32px 22px;
+  }
+  .form-body h2 {
+    font-size: 20px;
+    margin: 0 0 6px;
+    letter-spacing: -0.02em;
+  }
+  .form-sub {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0 0 18px;
+    line-height: 1.5;
+  }
+  .stepper {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 22px;
+    align-items: center;
+  }
+  .stepper .pip {
+    height: 4px;
+    flex: 1;
+    background: var(--border-light);
+    border-radius: 2px;
+  }
+  .stepper .pip.done { background: var(--primary); }
+  .stepper .pip.active { background: var(--primary); }
+  .stepper-label {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .form-context {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-soft);
+    border-left: 3px solid var(--border);
+  }
+  .form-context strong { color: var(--text); }
+  .field-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+    margin-top: 18px;
+    line-height: 1.4;
+  }
+  .field-label:first-of-type { margin-top: 0; }
+  .field-help {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: -4px 0 8px;
+    line-height: 1.4;
+  }
+  .field-label .required { color: var(--danger); font-weight: 600; margin-left: 4px; }
+  .field-label .optional { font-weight: 400; color: var(--text-muted); font-size: 13px; }
+  .radio-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 12px;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    margin-bottom: 5px;
+    font-size: 14px;
+    color: var(--text);
+    background: white;
+  }
+  .radio-row.selected { border-color: var(--primary); background: var(--primary-light); }
+  .radio-circle {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 2px;
+    position: relative;
+  }
+  .radio-row.selected .radio-circle { border-color: var(--primary); }
+  .radio-row.selected .radio-circle::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    background: var(--primary);
+    border-radius: 50%;
+  }
+  .textarea-field {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+    resize: none;
+    background: white;
+    line-height: 1.5;
+  }
+  .char-count {
+    text-align: right;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  .check-row {
+    display: flex;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    margin-top: 12px;
+    background: var(--bg);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .check-square {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    position: relative;
+  }
+  .check-row.checked .check-square { border-color: var(--primary); background: var(--primary); }
+  .check-row.checked .check-square::after {
+    content: '✓';
+    position: absolute;
+    inset: 0;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .form-footer {
+    background: #FAFBFC;
+    padding: 14px 32px 18px;
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .secondary-button {
+    background: white;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 10px 18px;
+    border-radius: 22px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .submit-button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 22px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .submit-button.disabled { background: var(--border); cursor: not-allowed; }
+  .step-banner {
+    background: var(--annotation-bg);
+    border-left: 3px solid var(--annotation);
+    padding: 12px 16px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--text-soft);
+    margin: 0 0 24px;
+    line-height: 1.5;
+  }
+  .step-banner strong { color: var(--text); }
+  .path-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--primary-light);
+    border: 1px solid var(--primary-tint);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="page-header">
+    <div class="crumb"><a href="index.html">← Index</a> · 02 of 05</div>
+    <h1>First-time appeal form</h1>
+    <p class="subtitle">3-step form for clients with no prior approved appeal in the past 365 days. Structured intent and reason questions first, behavioral facts second, acknowledgment last. Auto-approved on submission — friction is depth, not gatekeeping.</p>
+  </div>
+
+  <div class="path-badge">Path A · First-time · ~2 minutes · Auto-approved on submit</div>
+
+  <!-- STEP 1 -->
+  <div class="step-banner">
+    <strong>Step 1 of 3 — Intent and reason.</strong> Goal: understand whether the client knew the session was happening and why they didn't attend. Two structured questions. Intent first (did they plan to be there?), reason second (what got in the way?). Structured so we can aggregate and compare across the cohort.
+  </div>
+
+  <div class="split">
+    <div>
+      <div class="mockup-frame">
+        <div class="frame-label">Step 1 of 3 · about this session</div>
+        <div class="form-frame" style="position: relative;">
+          <span class="pin pin-absolute" style="top: 14px; right: -12px;">1</span>
+          <div class="form-top">talkspace · Appeal a fee</div>
+          <div class="form-body">
+            <div class="stepper-label">Step 1 of 3 · about this session</div>
+            <div class="stepper">
+              <div class="pip active"></div>
+              <div class="pip"></div>
+              <div class="pip"></div>
+            </div>
+            <h2>About this session.</h2>
+            <p class="form-sub">Two quick questions — no right answers.</p>
+            <div class="form-context">
+              <strong>Session on July 3, 2026</strong> with Dr. Maya Chen · $125 fee charged July 18
+            </div>
+
+            <span class="field-label">Were you planning to join this session? <span class="required">*</span></span>
+            <div class="radio-row selected"><span class="radio-circle"></span><span>Yes — I intended to attend</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>I wasn't sure I would go</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>I forgot it was scheduled</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>I didn't know it was on my calendar</span></div>
+
+            <span class="field-label">What was the main reason you missed the session? <span class="required">*</span></span>
+            <div class="radio-row"><span class="radio-circle"></span><span>I had an emergency</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>I forgot</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>Technical issues — app, connection, or device</span></div>
+            <div class="radio-row selected"><span class="radio-circle"></span><span>Issues with my provider</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>Something else came up</span></div>
+          </div>
+          <div class="form-footer">
+            <span style="font-size: 12px; color: var(--text-muted);">Step 1 of 3</span>
+            <button class="submit-button">Next: that day →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="annotations">
+      <h3>Annotations · Step 1</h3>
+      <div class="annotation">
+        <span class="pin">1</span>
+        <div class="body">
+          <strong>Intent question separates two distinct cohorts</strong>
+          "I intended to attend" and "I didn't know it was on my calendar" are very different situations — one is a failed attendance, the other is a booking or notification failure. Distinguishing them early shapes how we read the rest of the form data.
+        </div>
+      </div>
+      <div class="annotation">
+        <span class="pin" style="background: var(--success);">✓</span>
+        <div class="body">
+          <strong>Reason categories are for aggregation, not gatekeeping</strong>
+          We're not approving or denying based on what box is checked. The categories let us measure — how often is "technical issues" the stated reason? Does it correlate with delivery failures in our logs? Free-form can't do that at scale.
+        </div>
+      </div>
+      <div class="annotation">
+        <span class="pin" style="background: var(--success);">✓</span>
+        <div class="body">
+          <strong>Session context shown above the questions</strong>
+          Date, provider name, and fee amount — so the client is answering about the right session. Also reduces "I don't remember which one" responses.
+        </div>
+      </div>
+      <div class="annotation">
+        <span class="pin" style="background: var(--danger);">×</span>
+        <div class="body">
+          <strong>No "valid reason" framing</strong>
+          "No right answers" in the sub-copy. We're capturing signal, not screening. Every option is a legitimate answer that earns us data.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step-banner" style="margin-top: 48px;">
+    <strong>Step 2 of 3 — Behavioral facts about that day.</strong> Goal: capture platform signal independently of the stated reason. Did our notifications fire? Did the client see them? Did they try to act? These cross-validate against our send logs and surface delivery or salience gaps.
+  </div>
+
+  <div class="split">
+    <div>
+      <div class="mockup-frame">
+        <div class="frame-label">Step 2 of 3 · that day</div>
+        <div class="form-frame" style="position: relative;">
+          <span class="pin pin-absolute" style="top: 14px; right: -12px;">2</span>
+          <div class="form-top">talkspace · Appeal a fee</div>
+          <div class="form-body">
+            <div class="stepper-label">Step 2 of 3 · that day</div>
+            <div class="stepper">
+              <div class="pip done"></div>
+              <div class="pip active"></div>
+              <div class="pip"></div>
+            </div>
+            <h2>About the day of the session.</h2>
+            <p class="form-sub">No right answers — we're learning how our reminders and app worked for you.</p>
+
+            <span class="field-label">Do you remember getting session reminders? <span class="required">*</span></span>
+            <p class="field-help">We send an email and text the day before and 10 minutes before.</p>
+            <div class="radio-row"><span class="radio-circle"></span><span>Yes — I saw both</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>Yes — one but not the other</span></div>
+            <div class="radio-row selected"><span class="radio-circle"></span><span>I don't remember seeing any</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>I didn't receive them (or they went to spam)</span></div>
+
+            <span class="field-label">Did you try to cancel or reschedule before the session? <span class="required">*</span></span>
+            <div class="radio-row"><span class="radio-circle"></span><span>Yes — in the app</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>Yes — I messaged my therapist</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>Yes — I contacted support</span></div>
+            <div class="radio-row selected"><span class="radio-circle"></span><span>No</span></div>
+
+            <span class="field-label">When did you first realize you had missed the session? <span class="required">*</span></span>
+            <div class="radio-row"><span class="radio-circle"></span><span>While it was happening or right after</span></div>
+            <div class="radio-row selected"><span class="radio-circle"></span><span>The same day, a few hours later</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>The next day or later</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>When I received the fee notice</span></div>
+          </div>
+          <div class="form-footer">
+            <button class="secondary-button">← Back</button>
+            <button class="submit-button">Next: looking ahead →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="annotations">
+      <h3>Annotations · Step 2</h3>
+      <div class="annotation">
+        <span class="pin">2</span>
+        <div class="body">
+          <strong>Behavioral facts, not reasons</strong>
+          Reminder receipt, cancel attempt, and when they realized they missed — all cross-validate with our event logs. "Didn't receive reminders" + our logs show 3 delivered = salience issue. "Didn't receive" + no sends logged = delivery failure. Both actionable, but different problems.
+        </div>
+      </div>
+      <div class="annotation">
+        <span class="pin" style="background: var(--success);">✓</span>
+        <div class="body">
+          <strong>"When did you realize" catches passive misses</strong>
+          A client who didn't know until they got the fee notice is a different cohort from one who knew immediately. The former may indicate a notification gap; the latter likely chose not to act.
+        </div>
+      </div>
+      <div class="annotation">
+        <span class="pin" style="background: var(--success);">✓</span>
+        <div class="body">
+          <strong>Reminder receipt cross-validates with send logs</strong>
+          If the client says "didn't see any" and we sent three reminders that landed, that's a salience problem. If we have no send record, that's a delivery problem. Different root causes, different fixes.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step-banner" style="margin-top: 48px;">
+    <strong>Step 3 of 3 — Looking ahead + acknowledgment.</strong> Goal: capture forward intent (retention signal) and anchor the courtesy as exceptional. The required checkbox is the only "price" the client pays — it sets the expectation for all future comms.
+  </div>
+
+  <div class="split">
+    <div>
+      <div class="mockup-frame">
+        <div class="frame-label">Step 3 of 3 · looking ahead</div>
+        <div class="form-frame" style="position: relative;">
+          <span class="pin pin-absolute" style="top: 14px; right: -12px;">3</span>
+          <div class="form-top">talkspace · Appeal a fee</div>
+          <div class="form-body">
+            <div class="stepper-label">Step 3 of 3 · looking ahead</div>
+            <div class="stepper">
+              <div class="pip done"></div>
+              <div class="pip done"></div>
+              <div class="pip active"></div>
+            </div>
+            <h2>One last thing.</h2>
+            <p class="form-sub">Almost done.</p>
+
+            <span class="field-label">What's your plan with Talkspace right now? <span class="required">*</span></span>
+            <div class="radio-row selected"><span class="radio-circle"></span><span>Continuing — I'm planning to rebook soon</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>Continuing, but I need a little time</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>Considering pausing for a while</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>Considering ending</span></div>
+            <div class="radio-row"><span class="radio-circle"></span><span>I'm not sure right now</span></div>
+
+            <span class="field-label">Is there anything that would make it easier to stay engaged? <span class="optional">(optional)</span></span>
+            <p class="field-help">Friction points, scheduling, therapist match — anything. Your answer goes to our product team.</p>
+            <textarea class="textarea-field" rows="3" placeholder="e.g. More flexible cancellation, easier rescheduling..."></textarea>
+            <div class="char-count">0 / 400</div>
+
+            <div class="check-row checked" style="margin-top: 22px; position: relative;">
+              <span class="pin pin-absolute" style="top: -10px; right: 6px;">4</span>
+              <span class="check-square"></span>
+              <span>I understand that if I miss or late-cancel future sessions without enough notice, the $125 fee will apply.</span>
+            </div>
+          </div>
+          <div class="form-footer">
+            <button class="secondary-button">← Back</button>
+            <button class="submit-button">Submit appeal</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="annotations">
+      <h3>Annotations · Step 3</h3>
+      <div class="annotation">
+        <span class="pin">3</span>
+        <div class="body">
+          <strong>Forward-looking question, not backward</strong>
+          "What's your plan" gets churn intent without asking the client to justify a past decision. Five options cover the realistic spectrum from "in" to "thinking about leaving."
+        </div>
+      </div>
+      <div class="annotation">
+        <span class="pin">4</span>
+        <div class="body">
+          <strong>Required acknowledgment — the contract</strong>
+          Sets the expectation for future sessions without implying the client did something egregious. Phrased as a shared understanding, not a warning. Future comms can reference it without having to re-explain the policy.
+        </div>
+      </div>
+      <div class="annotation">
+        <span class="pin" style="background: var(--success);">✓</span>
+        <div class="body">
+          <strong>Optional open text — light touch</strong>
+          Last, optional, short max. Clients who fill it in give us research gold ("the 24-hour cancel window stresses me out"). Clients who skip aren't blocked.
+        </div>
+      </div>
+      <div class="annotation">
+        <span class="pin" style="background: var(--danger);">×</span>
+        <div class="body">
+          <strong>No "rate your experience" scale</strong>
+          NPS-style questions train clients to give the answer they think you want. Plain-language descriptors ("I'm not sure right now") carry the same signal without the survey artifact.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-foot">
+    <a href="01-appeal-trigger-email.html">← Previous: Appeal trigger email</a>
+    <a href="03-auto-approved.html">Next: Auto-approved →</a>
+  </div>
+</div>
+</body>
+</html>

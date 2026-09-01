@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Auto-Appeals</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+  <div class="page-header">
+    <h1>Auto-Appeals</h1>
+    <p class="subtitle">Standalone self-serve appeal path for clients who have been invoiced a late-cancel or no-show fee. First-time appeals auto-approved by the system on submit; second-or-more appeals routed to Lorikeet AI via structured Zendesk ticket.</p>
+  </div>
+
+  <div class="problem-callout">
+    <div class="problem-stat">7%</div>
+    <div class="problem-body">
+      <strong>of all Cx tickets are refund requests for late-cancel and no-show fees.</strong>
+      Today there is no self-serve path — every one of these clients opens a Zendesk ticket, and Cx agents resolve each case manually with no structured workflow and no consistent data capture.
+      <br><br>
+      This feature addresses and automates resolution for clients who missed the waiver window, or who are not part of the Smart No-Show Billing cohort, received the charge, and want to contest it.
+    </div>
+  </div>
+
+  <div class="intro">
+    <h2>How it works</h2>
+    <p>When the no-show or late-cancel invoice fires, clients receive the existing dunning email — now with an "Appeal this charge" CTA. The CTA leads to a self-serve form. The form takes one of two paths based on the client's <strong>auto-appeals counter</strong> — a separate tracking mechanism from the waiver counter. Waiver redemption history does not affect appeal eligibility.</p>
+    <p><strong>Path A — First-time appeal:</strong> Auto-appeals counter unused in the past 365 days (regardless of waiver history). 3-step form, ~2 minutes. System auto-approves on submit — no Lorikeet, no Cx involvement. Refund issued within ~60 seconds.</p>
+    <p><strong>Path B — Second-or-more appeal:</strong> Auto-appeals counter already used (approved appeal) in the past 365 days. 5-step form, ~5–7 minutes. Structured Zendesk ticket created on submit; Lorikeet AI applies a Cx-defined logic matrix to approve or deny. 3–5 business day response. ~30–40% expected approval rate.</p>
+    <div class="links">
+      <a href="../PRD.md">Full PRD →</a>
+    </div>
+  </div>
+
+  <div class="index-grid">
+    <a class="index-card" href="01-appeal-trigger-email.html">
+      <div class="num">01</div>
+      <div class="name">Appeal trigger email</div>
+      <div class="desc">The existing dunning email with a new "Appeal this charge" CTA. Entry point for all appeals.</div>
+    </a>
+    <a class="index-card" href="02-first-appeal-form.html">
+      <div class="num">02</div>
+      <div class="name">First-time appeal form</div>
+      <div class="desc">3-step form for clients whose auto-appeals counter is unused in the past 365 days. Narrative → behavioral facts → acknowledgment. System auto-approves on submit.</div>
+    </a>
+    <a class="index-card" href="03-auto-approved.html">
+      <div class="num">03</div>
+      <div class="name">Auto-approved (system)</div>
+      <div class="desc">Processing state, approval confirmation screen, and the refund email. Includes fallback state for system error.</div>
+    </a>
+    <a class="index-card" href="04-second-appeal-form.html">
+      <div class="num">04</div>
+      <div class="name">Second-or-more appeal form</div>
+      <div class="desc">5-step form with higher friction. Prior appeal acknowledgment → deeper narrative → behavioral facts → match quality → exception justification. Creates a structured Zendesk ticket for Lorikeet AI review.</div>
+    </a>
+    <a class="index-card" href="05-manual-review-pending.html">
+      <div class="num">05</div>
+      <div class="name">Lorikeet review outcomes</div>
+      <div class="desc">Pending confirmation screen, Lorikeet-approved email, Lorikeet-denied email, and the Zendesk ticket view. Includes Lorikeet-unavailable fallback state routing to manual Cx queue.</div>
+    </a>
+  </div>
+
+  <div class="legend" style="margin-top: 32px;">
+    <span class="pin" style="width:18px;height:18px;font-size:10px;">1</span> Numbered pins link mockup elements to annotations
+    &nbsp;&nbsp;
+    <span class="pin" style="width:18px;height:18px;font-size:10px;background:var(--success);">✓</span> Intentional design choices
+    &nbsp;&nbsp;
+    <span class="pin" style="width:18px;height:18px;font-size:10px;background:var(--danger);">×</span> Deliberately avoided patterns
+  </div>
+</div>
+</body>
+</html>
